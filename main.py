@@ -1,1 +1,3 @@
 import addition
+
+addition.addition()
