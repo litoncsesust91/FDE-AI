@@ -1,12 +1,18 @@
 def choose_method():
-    print("Choose an operation:")
-    print("+  Addition")
-    print("-  Subtraction")
-    print("*  Multiplication")
-    print("/  Division")
+    try:
+        print("Choose an operation:")
+        print("+  Addition")
+        print("-  Subtraction")
+        print("*  Multiplication")
+        print("/  Division")
 
-    choice = input("Enter a symbol: ")
-    return choice
+        choice = input("Enter a symbol: ")
+        if choice not in ['+', '-', '*', '/']:
+            raise ValueError("Invalid choice. Please choose a valid operation.")
+        return choice
+    except ValueError as e:
+        print(e)
+        return choose_method()  # Prompt again for a valid choice   
 
 def calculate(choice):
     chosen_method(choice)
